@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KV Store</title>
+</head>
+<body>
+
+<h2>Distributed KV Store</h2>
+
+<input id="key" placeholder="key">
+<input id="value" placeholder="value">
+
+<button onclick="putData()">PUT</button>
+<button onclick="getData()">GET</button>
+
+<p id="output"></p>
+
+<script>
+const BASE = "http://127.0.0.1:5000";
+
+function putData() {
+    let key = document.getElementById("key").value;
+    let value = document.getElementById("value").value;
+
+    fetch(BASE + "/put", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({key, value})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("output").innerText =
+            "Stored in replicas: " + data.replicas;
+    });
+}
+
+function getData() {
+    let key = document.getElementById("key").value;
+
+    fetch(BASE + "/get/" + key)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("output").innerText =
+            JSON.stringify(data);
+    });
+}
+</script>
+
+</body>
+</html>
